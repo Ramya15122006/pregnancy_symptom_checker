@@ -1,0 +1,5 @@
+{
+  "name": "Pregnancy Symptom Checker",
+  "description": "A rule-based symptom evaluator for late-stage pregnancy (weeks 32–40).",
+  "requestFramePermissions": []
+}

@@ -1,0 +1,636 @@
+/* 
+  Late-Stage Pregnancy Symptom Checker Styles
+  Theme: Calm, Reassuring, Medical
+*/
+
+:root {
+    --primary-blue: #e3f2fd;
+    --secondary-blue: #bbdefb;
+    --accent-blue: #2196f3;
+    --text-dark: #2c3e50;
+    --text-muted: #546e7a;
+    --white: #ffffff;
+    --bg-light: #f8fbfe;
+    
+    --risk-normal: #4caf50;
+    --risk-monitor: #ffb300;
+    --risk-emergency: #f44336;
+    
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1);
+    --radius: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+}
+
+/* Language Selector */
+.language-selector {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--white);
+    padding: 6px 12px;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    z-index: 100;
+}
+
+.language-selector select {
+    border: none;
+    background: transparent;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0;
+    width: auto;
+    cursor: pointer;
+}
+
+.language-selector i {
+    width: 16px;
+    height: 16px;
+    color: var(--accent-blue);
+}
+
+/* Typography */
+h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+    text-align: center;
+}
+
+p.description {
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+/* Sections */
+section {
+    display: none;
+    animation: fadeIn 0.4s ease-out;
+}
+
+section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cards */
+.card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+}
+
+/* Home Section */
+#home-section {
+    text-align: center;
+    padding-top: 40px;
+}
+
+.hero-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    display: block;
+}
+
+.header-emoji {
+    font-size: 1.2em;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+/* Form Styling */
+.form-group {
+    margin-bottom: 24px;
+}
+
+label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+}
+
+/* Medical Icon System */
+.medical-icon-blue { color: var(--accent-blue); }
+.medical-icon-yellow { color: var(--risk-monitor); }
+.medical-icon-red { color: var(--risk-emergency); }
+.medical-icon-green { color: var(--risk-normal); }
+
+.symptom-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.symptom-header i {
+    font-size: 40px; /* Desktop size */
+    width: 50px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.symptom-header label {
+    margin-bottom: 0;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 480px) {
+    .symptom-header i {
+        font-size: 28px; /* Mobile size */
+        width: 35px;
+    }
+    
+    .symptom-header label {
+        font-size: 1rem;
+    }
+}
+
+label i {
+    display: none; /* Hide old inline icons if any remain */
+}
+
+.icon-inline {
+    font-size: 1.5rem;
+    margin-right: 10px;
+}
+
+.input-hint {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+select, input[type="number"], input[type="range"] {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--primary-blue);
+    border-radius: 12px;
+    font-size: 1rem;
+    background-color: var(--white);
+    transition: border-color 0.2s;
+    appearance: none;
+}
+
+select:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+}
+
+.range-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.range-value {
+    font-weight: 700;
+    color: var(--accent-blue);
+    font-size: 1.2rem;
+    min-width: 80px;
+    text-align: right;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    width: 100%;
+    padding: 16px 24px;
+    background-color: var(--accent-blue);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, background-color 0.2s;
+    text-align: center;
+}
+
+.btn:hover {
+    background-color: #1976d2;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--accent-blue);
+    border: 2px solid var(--accent-blue);
+    margin-top: 10px;
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-blue);
+}
+
+/* Score Card & Meter */
+.score-card {
+    background: #f8fbfe;
+    border: 1px solid var(--secondary-blue);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.score-info {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+#score-value {
+    color: var(--accent-blue);
+}
+
+.meter-container {
+    height: 12px;
+    background: #e0e0e0;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(to right, #4caf50, #ffeb3b, #ff9800, #f44336);
+    transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.meter-markers {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    padding: 0 2px;
+}
+
+.score-interpretation {
+    font-weight: 800;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    text-transform: uppercase;
+}
+
+/* Causes Panel */
+.causes-panel {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.causes-panel h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+.causes-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.cause-item {
+    background: #fff;
+    border-left: 4px solid var(--accent-blue);
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.cause-title {
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
+.cause-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Prevention Panel */
+.prevention-panel {
+    margin-top: 30px;
+    padding: 20px;
+    background: #e3f2fd;
+    border-radius: 12px;
+}
+
+.prevention-panel h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.prevention-list {
+    list-style: none;
+}
+
+.prevention-list li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.prevention-list li::before {
+    content: "\f00c"; /* fa-check */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    color: var(--risk-normal);
+}
+
+/* Emergency Flashing Banner */
+.emergency-banner {
+    background-color: var(--risk-emergency);
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-weight: 800;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    animation: flash 1s infinite;
+    box-shadow: 0 0 20px rgba(244, 67, 54, 0.4);
+}
+
+@keyframes flash {
+    0% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.02); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.stop-alarm-btn {
+    background: white;
+    color: var(--risk-emergency);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+/* Contact Setup */
+.contact-setup-mini {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--secondary-blue);
+    text-align: left;
+}
+
+.contact-setup-mini h3 {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+.contact-input {
+    margin-bottom: 10px;
+    border: 1px solid var(--secondary-blue);
+}
+
+.btn-sm {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+}
+
+.status-msg {
+    font-size: 0.8rem;
+    margin-top: 8px;
+    color: var(--risk-normal);
+    font-weight: 600;
+    min-height: 1.2em;
+}
+
+/* Emergency Actions */
+.alert-sent-panel {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ffcdd2;
+}
+
+.alert-sent-panel h3 {
+    color: var(--risk-emergency);
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.notified-list {
+    list-style: none;
+    margin-bottom: 15px;
+}
+
+.notified-list li {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    padding: 4px 0;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.emergency-actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.btn-emergency-action {
+    background-color: #ff5252;
+    font-size: 0.9rem;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-call {
+    background-color: #2e7d32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-stop-alarm {
+    background-color: #424242;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* Results Dashboard */
+.result-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.risk-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.risk-normal { background-color: var(--risk-normal); }
+.risk-monitor { background-color: var(--risk-monitor); }
+.risk-emergency { background-color: var(--risk-emergency); }
+
+.result-explanation {
+    background: #f1f8e9;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.result-explanation h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.reason-list {
+    list-style: none;
+}
+
+.reason-list li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.reason-list li::before {
+    content: "\f058"; /* fa-circle-check */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    color: var(--accent-blue);
+    font-size: 0.8rem;
+}
+
+/* Emergency Panel */
+.emergency-alert {
+    background-color: #ffebee;
+    border: 2px solid var(--risk-emergency);
+    padding: 24px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.emergency-alert h2 {
+    color: var(--risk-emergency);
+    font-size: 1.25rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.emergency-steps {
+    list-style: decimal;
+    padding-left: 20px;
+}
+
+.emergency-steps li {
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+/* Disclaimer */
+.disclaimer {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    .card {
+        padding: 20px;
+    }
+}
+
+/* Progress Indicator */
+.progress-bar {
+    height: 4px;
+    background: var(--secondary-blue);
+    margin-bottom: 30px;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--accent-blue);
+    width: 0%;
+    transition: width 0.3s ease;
+}

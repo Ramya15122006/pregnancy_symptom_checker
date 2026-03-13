@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pregnancy Symptom Checker (Weeks 32–40)</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Language Selector -->
+        <div class="language-selector">
+            <select id="lang-select">
+                <option value="en">English</option>
+                <option value="hi">Hindi (हिन्दी)</option>
+                <option value="te">Telugu (తెలుగు)</option>
+                <option value="ta">Tamil (தமிழ்)</option>
+                <option value="es">Spanish (Español)</option>
+                <option value="fr">French (Français)</option>
+            </select>
+            <i class="fa-solid fa-language medical-icon-blue" aria-label="Language selection"></i>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
+
+        <!-- Emergency Flashing Banner -->
+        <div id="emergency-banner" class="emergency-banner" style="display: none;">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span data-t="emergency_banner_text">MEDICAL EMERGENCY DETECTED - SEEK CARE IMMEDIATELY</span>
+            <button id="stop-alarm-banner" class="stop-alarm-btn" data-t="stop_alarm">Stop Alarm</button>
+        </div>
+
+        <!-- 1. Home Section -->
+        <section id="home-section" class="active">
+            <div class="card">
+                <span class="hero-icon">🤰</span>
+                <h1>
+                    <span class="header-emoji">🤰</span>
+                    <span data-t="home_title">Pregnancy Health Risk Checker</span>
+                </h1>
+                <p class="description" data-t="home_desc">
+                    Helping mothers identify possible pregnancy risks and take preventive actions early.
+                </p>
+                <button id="start-btn" class="btn" data-t="start_btn">Start Symptom Check</button>
+                
+                <!-- Emergency Contact Setup -->
+                <div class="contact-setup-mini">
+                    <h3 data-t="contact_setup_title"><i class="fa-solid fa-phone medical-icon-blue"></i> Emergency Contact Setup</h3>
+                    <div class="form-group">
+                        <input type="tel" id="contact1" placeholder="Contact 1 (e.g. +1234567890)" class="contact-input">
+                        <input type="tel" id="contact2" placeholder="Contact 2" class="contact-input">
+                        <input type="tel" id="contact3" placeholder="Contact 3" class="contact-input">
+                        <input type="tel" id="contact4" placeholder="Contact 4" class="contact-input">
+                        <input type="tel" id="contact5" placeholder="Contact 5" class="contact-input">
+                    </div>
+                    <button id="save-contacts-btn" class="btn btn-secondary btn-sm" data-t="save_contacts"><i class="fa-solid fa-floppy-disk"></i> Save Emergency Contacts</button>
+                    <p id="contact-status" class="status-msg"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Symptom Input Form -->
+        <section id="form-section">
+            <div class="card">
+                <h1 data-t="form_title">🩺 Symptom Check</h1>
+                <form id="symptom-form">
+                    <!-- Gestational Week -->
+                    <div class="form-group">
+                        <div class="symptom-header">
+                            <i class="fa-solid fa-calendar-days medical-icon-blue" aria-label="Gestational week"></i>
+                            <label for="gestational-week" data-t="label_week">Gestational Week</label>
+                        </div>
+                        <span class="input-hint" data-t="hint_week">Select your current week (32–40)</span>
+                        <div class="range-container">
+                            <input type="range" id="gestational-week" name="week" min="32" max="40" value="32">
+                            <span id="week-display" class="range-value">Week 32</span>
+                        </div>
+                    </div>
+
+                    <!-- Pain Level -->
+                    <div class="form-group">
+                        <div class="symptom-header">
+                            <i class="fa-solid fa-person-circle-exclamation medical-icon-yellow" aria-label="Pain level"></i>
+                            <label for="pain" data-t="label_pain">Pain Level</label>
+                        </div>
+                        <select id="pain" name="pain" required>
+                            <option value="none" data-t="opt_none">None</option>
+                            <option value="mild" data-t="opt_mild">Mild</option>
+                            <option value="moderate" data-t="opt_moderate">Moderate</option>
+                            <option value="severe" data-t="opt_severe_pain">Severe abdominal pain</option>
+                        </select>
+                    </div>
+
+                    <!-- Contraction Frequency -->
+                    <div class="form-group">
+                        <div class="symptom-header">
+                            <i class="fa-solid fa-clock medical-icon-blue" aria-label="Contraction frequency"></i>
+                            <label for="contractions" data-t="label_contractions">Contraction Frequency</label>
+                        </div>
+                        <select id="contractions" name="contractions" required>
+                            <option value="none" data-t="opt_no_contractions">No contractions</option>
+                            <option value="irregular" data-t="opt_irregular">Irregular contractions</option>
+                            <option value="20mins" data-t="opt_20m">Contractions every 20 minutes</option>
+                            <option value="10mins" data-t="opt_10m">Contractions every 10 minutes</option>
+                            <option value="5mins" data-t="opt_5m">Contractions every 5 minutes or less</option>
+                        </select>
+                    </div>
+
+                    <!-- Vaginal Bleeding -->
+                    <div class="form-group">
+                        <div class="symptom-header">
+                            <i class="fa-solid fa-droplet medical-icon-red" aria-label="Vaginal bleeding"></i>
+                            <label for="bleeding" data-t="label_bleeding">Vaginal Bleeding</label>
+                        </div>
+                        <select id="bleeding" name="bleeding" required>
+                            <option value="none" data-t="opt_no_bleeding">No bleeding</option>
+                            <option value="spotting" data-t="opt_spotting">Light spotting</option>
+                            <option value="mild" data-t="opt_moderate_bleeding">Moderate bleeding</option>
+                            <option value="heavy" data-t="opt_heavy_bleeding">Heavy bleeding</option>
+                        </select>
+                    </div>
+
+                    <!-- Fetal Movement -->
+                    <div class="form-group">
+                        <div class="symptom-header">
+                            <i class="fa-solid fa-baby medical-icon-blue" aria-label="Fetal movement"></i>
+                            <label for="movement" data-t="label_movement">Fetal Movement</label>
+                        </div>
+                        <select id="movement" name="movement" required>
+                            <option value="normal" data-t="opt_normal_mov">Normal movement</option>
+                            <option value="reduced" data-t="opt_reduced_mov">Reduced movement</option>
+                            <option value="none" data-t="opt_no_mov">No movement</option>
+                        </select>
+                    </div>
+
+                    <!-- Swelling -->
+                    <div class="form-group">
+                        <div class="symptom-header">
+                            <i class="fa-solid fa-shoe-prints medical-icon-yellow" aria-label="Swelling"></i>
+                            <label for="swelling" data-t="label_swelling">Swelling</label>
+                        </div>
+                        <select id="swelling" name="swelling" required>
+                            <option value="none" data-t="opt_no_swelling">No swelling</option>
+                            <option value="mild" data-t="opt_mild_swelling">Mild swelling (feet/ankles)</option>
+                            <option value="sudden" data-t="opt_sudden_swelling">Sudden swelling (face/hands)</option>
+                        </select>
+                    </div>
+
+                    <!-- Vision Disturbances -->
+                    <div class="form-group">
+                        <div class="symptom-header">
+                            <i class="fa-solid fa-eye medical-icon-blue" aria-label="Vision disturbances"></i>
+                            <label for="vision" data-t="label_vision">Vision Disturbances</label>
+                        </div>
+                        <select id="vision" name="vision" required>
+                            <option value="none" data-t="opt_none">None</option>
+                            <option value="blurred" data-t="opt_blurred">Blurred vision</option>
+                            <option value="spots" data-t="opt_spots">Seeing spots</option>
+                            <option value="severe" data-t="opt_severe_vision">Severe vision problems</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn" data-t="check_btn">Check Risk Level</button>
+                    <button type="button" id="back-btn" class="btn btn-secondary" data-t="back_btn">Back to Home</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 3. Risk Result Dashboard -->
+        <section id="result-section">
+            <div class="card">
+                <div class="result-header">
+                    <div id="risk-badge" class="risk-badge">NORMAL</div>
+                    <h1 id="risk-title">Result Title</h1>
+                </div>
+
+                <!-- Risk Score Card & Meter -->
+                <div class="score-card">
+                    <div class="score-info">
+                        <span data-t="risk_score_label">📊 Risk Score:</span>
+                        <span id="score-value">0 / 40</span>
+                    </div>
+                    <div class="meter-container">
+                        <div id="risk-meter" class="meter-fill"></div>
+                        <div class="meter-markers">
+                            <span>0</span>
+                            <span>10</span>
+                            <span>20</span>
+                            <span>30</span>
+                            <span>40</span>
+                        </div>
+                    </div>
+                    <div id="score-interpretation" class="score-interpretation">LOW RISK</div>
+                </div>
+                
+                <p id="guidance-message" class="description">
+                    Guidance message goes here.
+                </p>
+
+                <div class="result-explanation">
+                    <h3 data-t="why_result">Why this result?</h3>
+                    <ul id="reason-list" class="reason-list">
+                        <!-- Reasons populated by JS -->
+                    </ul>
+                </div>
+
+                <!-- Possible Causes Panel -->
+                <div class="causes-panel">
+                    <h3 data-t="possible_causes">Possible Causes</h3>
+                    <div id="causes-list" class="causes-grid">
+                        <!-- Causes populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Preventive Guidance Panel -->
+                <div class="prevention-panel">
+                    <h3 data-t="preventive_steps">Recommended Preventive Steps</h3>
+                    <ul id="prevention-list" class="prevention-list">
+                        <!-- Prevention tips populated by JS -->
+                    </ul>
+                </div>
+
+                <!-- 4. Emergency Guidance Panel -->
+                <div id="emergency-panel" class="emergency-alert" style="display: none;">
+                    <h2 data-t="emergency_action_title">🚨 Immediate Action Required</h2>
+                    
+                    <!-- Emergency Alert Sent Panel -->
+                    <div class="alert-sent-panel">
+                        <h3 data-t="alert_sent_title"><i class="fa-solid fa-triangle-exclamation medical-icon-red"></i> Emergency Alert Sent</h3>
+                        <p data-t="contacts_notified_label">Contacts Notified: <i class="fa-solid fa-mobile-screen-button medical-icon-blue"></i></p>
+                        <ul id="notified-contacts-list" class="notified-list"></ul>
+                        <button id="trigger-sms-btn" class="btn btn-emergency-action">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span data-t="send_sms_manual">📩 Send SMS Alert Manually</span>
+                        </button>
+                    </div>
+
+                    <div class="emergency-actions-grid">
+                        <button id="call-doctor-btn" class="btn btn-call">
+                            <i class="fa-solid fa-phone"></i>
+                            <span data-t="call_doctor">Call Doctor</span>
+                        </button>
+                        <button id="stop-alarm-btn" class="btn btn-stop-alarm">
+                            <i class="fa-solid fa-volume-xmark"></i>
+                            <span data-t="stop_alarm">Stop Alarm</span>
+                        </button>
+                    </div>
+
+                    <ol class="emergency-steps">
+                        <li data-t="emergency_step1">Go to the nearest hospital immediately</li>
+                        <li data-t="emergency_step2">Contact your doctor</li>
+                        <li data-t="emergency_step3">Do not delay medical care</li>
+                    </ol>
+                </div>
+
+                <button id="restart-btn" class="btn" style="margin-top: 30px;" data-t="restart_btn">Start New Check</button>
+            </div>
+        </section>
+
+        <!-- 5. Safety Disclaimer -->
+        <footer class="disclaimer" data-t="disclaimer">
+            This tool is for informational purposes only and does not replace professional medical advice. 
+            No personal data is collected.
+        </footer>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <!-- Alarm Sound -->
+    <audio id="alarm-sound" loop>
+        <source src="https://assets.mixkit.co/active_storage/sfx/995/995-preview.mp3" type="audio/mpeg">
+    </audio>
+</body>
+</html>
